@@ -33,7 +33,8 @@ if os.name == "nt":
     os.system("")  # aktifkan warna ANSI di terminal Windows
 
 C, H, K, M, B, D, R = "\033[96m", "\033[92m", "\033[93m", "\033[91m", "\033[1m", "\033[2m", "\033[0m"
-FOLDER_HASIL = Path("hasil")
+# Selalu di folder program (bukan folder tempat terminal dibuka)
+FOLDER_HASIL = Path(__file__).resolve().parent / "hasil"
 
 NAMA_PILIHAN = {
     ("iteratif",): "Iteratif saja (Insertion Sort)",
