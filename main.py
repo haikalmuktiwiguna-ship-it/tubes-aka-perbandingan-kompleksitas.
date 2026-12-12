@@ -1,21 +1,3 @@
-"""
-main.py — Aplikasi terminal Tugas Besar Analisis Kompleksitas Algoritma
-Judul : Analisis Perbandingan Kompleksitas Algoritma
-Kasus : Pengurutan data — Iteratif (Insertion Sort) vs Rekursif (Merge Sort)
-
-Jalankan:  python main.py
-
-Pemetaan APPLICATION REQUIREMENT ke program:
-  Fitur 1  Antarmuka utama ...................... main()                  -> menu utama
-  Fitur 2  User memilih iteratif / rekursif ..... menu_pilih_algoritma()  -> menu [1]
-  Fitur 3  User menentukan input size ........... menu_input_size()       -> menu [2]
-  Fitur 4  Tabel perbandingan running time ...... menu_tabel()            -> menu [3]
-  Fitur 5  Visualisasi grafik running time ...... menu_grafik()           -> menu [4]
-
-Deskripsi Tugas Besar poin 5 (analisis efisiensi + kelas kompleksitas):
-  menu_analisis() -> menu [5]
-"""
-
 from __future__ import annotations
 
 import os
@@ -30,10 +12,9 @@ from visualisasi import (grafik_ascii, matplotlib_tersedia, simpan_grafik_gabung
                          simpan_grafik_png)
 
 if os.name == "nt":
-    os.system("")  # aktifkan warna ANSI di terminal Windows
+    os.system("")
 
 C, H, K, M, B, D, R = "\033[96m", "\033[92m", "\033[93m", "\033[91m", "\033[1m", "\033[2m", "\033[0m"
-# Selalu di folder program (bukan folder tempat terminal dibuka)
 FOLDER_HASIL = Path(__file__).resolve().parent / "hasil"
 
 NAMA_PILIHAN = {
@@ -42,17 +23,10 @@ NAMA_PILIHAN = {
     ("iteratif", "rekursif"): "Iteratif & Rekursif (dibandingkan)",
 }
 
-# Pengaturan yang dipilih user lewat menu [1] dan [2]
 PENGATURAN = {"algoritma": ("iteratif", "rekursif"), "ukuran": list(UKURAN_BAWAAN)}
 
-# Hasil uji running time terakhir: {skenario: [baris hasil per n]}
-# Diisi menu [3], dipakai menu [4] (grafik) dan menu [5] (analisis).
 HASIL: dict[str, list[dict]] = {}
 
-
-# ===========================================================================
-# Helper input / tampilan
-# ===========================================================================
 def banner() -> None:
     print(f"{C}{B}")
     print("╔══════════════════════════════════════════════════════════════╗")
@@ -138,9 +112,6 @@ def peringatan_n_besar(ukuran: list[int]) -> None:
         print(f"{K}! n > 5000 pada Insertion Sort (O(n²)) bisa memakan waktu lama.{R}")
 
 
-# ===========================================================================
-# FITUR 2 — User memilih algoritma: iteratif / rekursif     (menu [1])
-# ===========================================================================
 def menu_pilih_algoritma() -> None:
     judul("FITUR 2 — PILIH ALGORITMA")
     print(f"  Saat ini: {NAMA_PILIHAN[PENGATURAN['algoritma']]}\n")
@@ -150,18 +121,15 @@ def menu_pilih_algoritma() -> None:
     baru = opsi[tanya_int("Pilihan [3]: ", 1, 3, bawaan=3) - 1]
     if baru != PENGATURAN["algoritma"]:
         PENGATURAN["algoritma"] = baru
-        HASIL.clear()  # hasil lama tidak berlaku lagi
+        HASIL.clear()
     print(f"{H}✔ Algoritma dipilih: {NAMA_PILIHAN[baru]}{R}")
     jeda()
 
 
-# ===========================================================================
-# FITUR 3 — User menentukan input size (n)                  (menu [2])
-# ===========================================================================
 def set_ukuran(ukuran: list[int]) -> None:
     if ukuran != PENGATURAN["ukuran"]:
         PENGATURAN["ukuran"] = ukuran
-        HASIL.clear()  # hasil lama tidak berlaku lagi
+        HASIL.clear()
     print(f"{H}✔ Input size: {ringkas_ukuran(ukuran)}{R}")
     peringatan_n_besar(ukuran)
 
@@ -202,9 +170,6 @@ def konfirmasi_input_size() -> list[int]:
     return PENGATURAN["ukuran"]
 
 
-# ===========================================================================
-# FITUR 4 — Tabel perbandingan running time iteratif vs rekursif   (menu [3])
-# ===========================================================================
 def titik_potong(hasil: list[dict]) -> int | None:
     """n terkecil yang sejak itu Insertion Sort selalu lebih lambat dari Merge Sort."""
     potong = None
@@ -268,9 +233,6 @@ def menu_tabel() -> None:
     jeda()
 
 
-# ===========================================================================
-# FITUR 5 — Visualisasi grafik running time                 (menu [4])
-# ===========================================================================
 def pastikan_ada_hasil() -> bool:
     if HASIL:
         return True
@@ -321,9 +283,6 @@ def menu_grafik() -> None:
     jeda()
 
 
-# ===========================================================================
-# DESKRIPSI POIN 5 — Analisis efisiensi & kelas kompleksitas  (menu [5])
-# ===========================================================================
 TEORI = f"""
 {B}A. ANALISIS TEORITIS{R}
 
@@ -420,9 +379,6 @@ def menu_analisis() -> None:
     jeda()
 
 
-# ===========================================================================
-# Menu tambahan — Demo pengurutan langkah demi langkah       (menu [6])
-# ===========================================================================
 def trace_insertion(data: list[int]) -> None:
     arr = list(data)
     print(f"  Awal       : {arr}")
@@ -493,9 +449,6 @@ def menu_demo() -> None:
     jeda()
 
 
-# ===========================================================================
-# FITUR 1 — Antarmuka utama
-# ===========================================================================
 def status_hasil() -> str:
     if not HASIL:
         return f"{D}belum ada (jalankan menu [3]){R}"
