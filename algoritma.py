@@ -1,30 +1,7 @@
-"""
-algoritma.py
-Studi kasus : Pengurutan (sorting) data bilangan bulat secara menaik.
-
-  * Algoritma ITERATIF : Insertion Sort
-        - Terbaik  (data sudah urut)       : Theta(n)
-        - Rata-rata (data acak)            : Theta(n^2)
-        - Terburuk (data urut terbalik)    : Theta(n^2)
-
-  * Algoritma REKURSIF : Merge Sort (divide and conquer)
-        - Relasi rekurens : T(n) = 2T(n/2) + Theta(n),  T(1) = Theta(1)
-        - Teorema Master  : a = 2, b = 2, d = 1  ->  a = b^d  ->  Theta(n log n)
-        - Berlaku untuk semua kasus (terbaik, rata-rata, terburuk)
-
-Setiap fungsi mengembalikan (hasil_urut, jumlah_perbandingan) supaya
-analisis tidak hanya berdasar waktu, tetapi juga jumlah operasi dasar.
-"""
-
 from __future__ import annotations
-
 import random
 
-# ---------------------------------------------------------------------------
-# 1. ALGORITMA ITERATIF — Insertion Sort
-# ---------------------------------------------------------------------------
 def insertion_sort_iteratif(data: list[int]) -> tuple[list[int], int]:
-    """Mengurutkan list secara menaik dengan perulangan (for + while)."""
     arr = list(data)            # salin agar data asli tidak berubah
     perbandingan = 0
     for i in range(1, len(arr)):                # n - 1 kali
@@ -40,12 +17,7 @@ def insertion_sort_iteratif(data: list[int]) -> tuple[list[int], int]:
         arr[j + 1] = kunci
     return arr, perbandingan
 
-
-# ---------------------------------------------------------------------------
-# 2. ALGORITMA REKURSIF — Merge Sort
-# ---------------------------------------------------------------------------
 def _merge(kiri: list[int], kanan: list[int]) -> tuple[list[int], int]:
-    """Menggabungkan dua list yang sudah urut. Theta(n)."""
     hasil: list[int] = []
     i = j = perbandingan = 0
     while i < len(kiri) and j < len(kanan):
@@ -69,10 +41,6 @@ def merge_sort_rekursif(data: list[int]) -> tuple[list[int], int]:
     gabung, c3 = _merge(kiri, kanan)                  # Theta(n)
     return gabung, c1 + c2 + c3
 
-
-# ---------------------------------------------------------------------------
-# 3. Pembuat data uji untuk tiap skenario
-# ---------------------------------------------------------------------------
 SKENARIO = {
     "terbaik": "Data sudah terurut menaik (best case Insertion Sort)",
     "rata": "Data acak (average case)",
@@ -81,7 +49,6 @@ SKENARIO = {
 
 
 def generate_data(n: int, skenario: str = "rata", seed: int | None = 42) -> list[int]:
-    """Membuat n bilangan bulat sesuai skenario."""
     rng = random.Random(seed)
     if skenario == "terbaik":
         return list(range(1, n + 1))
